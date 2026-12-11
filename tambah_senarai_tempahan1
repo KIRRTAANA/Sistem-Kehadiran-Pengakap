@@ -1,0 +1,78 @@
+<?php
+/*Program pengurusan pinjaman peralatan ICT */
+include("connection.php"); 
+
+/*mulakan session*/
+session_start();
+
+if(!isset($_SESSION['valid'])) {
+	header('Location: index.php');
+}
+
+	/*membuat pertanyaan data dikehendaki */
+	$result = mysqli_query($con,"SELECT * from tempahan");
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>STBS</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><!--responsive website-->
+<link rel="stylesheet" type="text/css" href="css/style1.css">
+<link rel="stylesheet" type="text/css" href="css/style2.css">
+<link rel="stylesheet" type="text/css" href="css/style3.css">
+</head>
+
+<body>
+
+<div class="header">
+  <h1>Sistem Tempahan Bilik Seni</h1>
+</div>
+
+<div class="topnav">
+  <a href="senarai_tempahan.php">Home</a>
+</div>
+<!--tambah senarai-->
+<div class="container">
+  <form name="form1" method="post" action="proses_tambah_senarai_tempahan.php">
+    <div class="row">
+      <div class="col-25">
+        <label for="tujuan">Tujuan</label>
+      </div>
+      <div class="col-75">
+        <input id="tujuan" size = "137" name="tujuan" style="font-size:16pt">
+                 </input>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-25">
+        <label for="date">Tarikh Masuk</label>
+      </div>
+      <div class="col-75">
+        <input type="date" id="date" name="tarikh">
+      </div>
+    </div><br>
+	
+	<div class="row">
+      <div class="col-25">
+        <label for="date">Tarikh Keluar</label>
+      </div>
+      <div class="col-75">
+        <input type="date" id="date" name="tarikh">
+      </div>
+    </div><br>
+	
+	
+   
+
+   <div class="row">
+      <input type="submit" name="submit" value="Tambah">
+    </div>
+  </form>
+</div>
+	
+<div class="footer">
+  <p>Hakcipta terpelihara 2019</p>
+</div>
+</body>
+</html>

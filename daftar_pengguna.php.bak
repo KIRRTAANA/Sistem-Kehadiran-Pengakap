@@ -1,0 +1,155 @@
+<?php
+include("connection.php");
+
+
+
+?>
+<!DOCTYPE html>
+<html>
+<head>
+<title>e-pengakap</title>
+<meta charset="utf8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" type="text/css" href="css/style1.css">
+<link rel="stylesheet" type="text/css" href="css/style3.css">
+</head>
+
+<body>
+<div class="atas">
+	<a href="index.php">Log Masuk</a>
+</div>
+<div class="header">
+	
+	<h2>Sistem Kehadiran Unit Uniform Pengakap</h2>
+</div>
+
+<div class="row" style="margin-left:5px;">
+
+	<div class="column1">
+	<h2>Selamat datang pengguna baru</h2>
+	<h3>Terma dan syarat</h3>
+	<li>Pihak kami sentiasa berusaha dari masa kesemasa untuk melengkapkan maklumat dalam aplikasi ini. Bagaimanapun kami
+	tidak menanggung sebarang obligasi atau liabiliti dari segi ketepatan dan kesempurnaan maklumat yang terkandung di dalamnya.</li>
+	<li>Perkhidmatan web ini tidak terjamin sepanjang masa. Aplikasi ini mungkin terganggu atau perlahan dari masa kesemasa. 
+	Oleh itu jangan bergantung sepenuhnya kepada sistem ini pada waktu-waktu kritikal.</li>
+	<li>Pengguna yang menggunakan data /bahan cetakan dari aplikasi ini adalah bertanggungjawab sepenuhnya 
+	sekiranya berlaku sesuatu ke atas data /bahan cetakan yang digunakan.</li>
+	<h3>Dengan mengakses ke laman ini anda telah bersetuju dan faham dengan terma dan syarat penggunaan sistem ini.</h3>
+	</div>
+	
+	<div class="column2">
+	<div class="container">
+  <form name="form1" method="post" action="">
+  
+	<div class="row">
+      <div class="col-25">
+        <label for="nama">No Kad Pengenalan</label>
+      </div>
+      <div class="col-75">
+        <input type="text" id="id_pengguna" name="id_pengguna" placeholder="No Kad Pengenalan" minlength="12" maxlength="12" required>
+      </div>
+	 </div>
+  
+	<div class="row">
+      <div class="col-25">
+        <label for="nama">Nama</label>
+      </div>
+      <div class="col-75">
+        <input type="text" id="nama" name="nama" placeholder="Nama penuh" required>
+      </div>
+	 </div>
+
+<div class="row">
+      <div class="col-25">
+        <label for="alamat">Alamat</label>
+      </div>
+      <div class="col-75">
+        <input type="text" id="alamat" name="alamat" placeholder="Sila masukkan alamat anda" required>
+      </div>
+	 </div>
+	 
+	 <div class="row">
+      <div class="col-25">
+        <label for="no_telefon">No. Telefon</label>
+      </div>
+      <div class="col-75">
+        <input type="text" id="no_telefon" name="no_telefon" placeholder="Sila masukkan nombor telefon" required>
+      </div>
+	 </div>
+	 
+	<div class="row">
+      <div class="col-25">
+        <label for="email">Email</label>
+      </div>
+      <div class="col-75">
+        <input type="text" id="email" name="email" placeholder="Sila masukkan email" required>
+      </div>
+	 </div>
+   
+    <div class="row">
+      <div class="col-25">
+        <label for="password">Password</label>
+      </div>
+      <div class="col-75">
+        <input type="password" id="password" name="password" placeholder="password 8 aksara" minlength="8" maxlength="8" required>
+      </div>
+    </div><br>
+	
+    <div class="row">
+      <input type="submit" name="submit" value="Daftar saya">
+    </div>
+  </form>
+	</div>
+	
+	</div>
+		
+	<?php
+	if(isset($_POST['submit'])) {
+		$id_pengguna  = $_POST['id_pengguna'];
+		$nama = $_POST['nama'];
+		$alamat = $_POST['alamat'];
+		$no_telefon = $_POST['no_telefon'];
+		$email = $_POST['email'];
+		$pass = $_POST['password'];
+
+			if($nama == "" ||$email == "" || $pass == "") {
+			echo "<script language='javascript'>alert('Pendaftaran tidak berjaya! Sila daftar kembali');window.location.href = 'daftar+pengguna.php';</script>";
+			} else {
+			mysqli_query($con, "INSERT INTO pengguna(id_pengguna,nama,alamat,no_telefon,email,password) VALUES('$id_pengguna','$nama','$alamat','$no_telefon','$email','$pass')")
+			or die("<script language='javascript'>alert('Akaun sudah didaftar! Log masuk untuk teruskan');window.location.href = 'index.php';</script>" );
+			echo "<script language='javascript'>alert('Terima kasih, pendaftaran berjaya!');window.location.href = 'index.php';</script>"; 	
+			}
+	} 
+	?>
+</div>
+
+<div class="footer">
+	<p><!DOCTYPE html>
+<html>
+
+    <head>
+        <title>Example of a blinking text using CSS within a marquee</title>
+        <style>
+            .blink {
+                animation: blinker 1.5s linear infinite;
+                color: red;
+                font-family: sans-serif;
+            }
+
+            @keyframes blinker {
+                50% {
+                    opacity: 0;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+        <marquee class="blink">HAKCIPTA TERPELIHARA UNIT UNIFORM PENGAKAP SMK CLIFFORD</marquee>
+    </body>
+
+</html></p>
+</div>
+
+</body>
+</html>
